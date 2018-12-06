@@ -75,15 +75,11 @@ services:
     command: /cloud_sql_proxy -instances=asymmetric-ray-192518:<ZONE>:<INSTANCE_NAME>=0.0.0.0:5432 /
 
                               -credential_file=/var/www/servicebot/asymmetric-ray-192518-b18f801df438.json & 
+    - 5432:5432
 
-    "- 5432:5432"
-
- "volumes:"
-
-  "upload-data:"
-
+ volumes:
+  upload-data:
   environment-file:
-
   db-data:
 
 
