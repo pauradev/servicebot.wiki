@@ -1,0 +1,34 @@
+version: '2'
+services:
+  servicebot:
+    image: servicebot
+#    depends_on:
+#    - cloud-sql-proxy
+    environment:
+#      CERTiIFICATES: "./ssl/"
+#      DATABASE_URL: postgres://proxyuser:npPqESVJBFhnt7f@cloud-sql-proxy:5432/servicebot_db
+      POSTGRES_DB_PORT : "5432"
+      POSTGRES_DB_HOST : "35.239.62.171"
+      POSTGRES_DB_USER : "proxyuser"
+      POSTGRES_DB_PASSWORD : "npPqESVJBFhnt7f"
+      POSTGRES_DB_NAME : "servicebot_db"
+#      SMTP_HOST : 'localhost'
+#      SMTP_USER : 'postmaster@localhost'
+#      SMTP_PASSWORD : 'password'
+#      SMTP_PORT : '587'
+      PORT : "3000"
+    volumes:
+      - upload-data:/usr/src/app/uploads
+      - environment-file:/usr/src/app/env
+      - db-data:/var/lib/postgresql/data
+#      - /path/to/ssl/certs/on/server:/usr/src/app/ssl 
+    ports:
+      - "80:3000"
+      - "443:3001"
+      - "5432:5432"
+    command: ["sh", "-c", "npm run-script start"]
+
+volumes:
+  upload-data:
+  environment-file:
+  db-data:
