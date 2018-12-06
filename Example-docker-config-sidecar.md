@@ -78,8 +78,7 @@ services:
 
     - 5432:5432
 
-
-volumes:
+ volumes:
 
   upload-data:
 
