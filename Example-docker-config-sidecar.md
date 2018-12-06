@@ -1,8 +1,8 @@
-Explanation:
+### Explanation:
 
-SMTP_ settings should be uncommented and configured if you want to have servicebot send emails
+### SMTP_ settings should be uncommented and configured if you want to have servicebot send emails
 
-CERTIFICATES and the certificate volume should be uncommented when you get SSL certs, enter path to
+### CERTIFICATES and the certificate volume should be uncommented when you get SSL certs, enter path to
 
 version: '2'
 
