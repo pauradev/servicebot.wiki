@@ -76,7 +76,7 @@ services:
 
                               -credential_file=/var/www/servicebot/asymmetric-ray-192518-b18f801df438.json & 
 
-    - 5432:5432
+    "- 5432:5432"
 
  volumes:
 
@@ -86,5 +86,5 @@ services:
 
   db-data:
 
-#
+
 
